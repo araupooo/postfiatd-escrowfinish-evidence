@@ -1,0 +1,304 @@
+{
+  "cases": [
+    {
+      "case": "format_required_fields_present",
+      "detail": "sfOwner and sfOfferSequence plus common required fields present: format ok",
+      "pass": true
+    },
+    {
+      "case": "format_missing_required_rejected",
+      "detail": "sfOwner, sfOfferSequence, sfAccount, or sfFee absent: construction rejects, no TER",
+      "pass": true
+    },
+    {
+      "case": "format_optional_fields_absent_ok",
+      "detail": "sfFulfillment, sfCondition, sfCredentialIDs and every common optional field absent: format ok",
+      "pass": true
+    },
+    {
+      "case": "gate_no_type_amendment_never_disabled",
+      "detail": "type amendment uint256{} maps to no feature: type gate passes regardless of enabled state",
+      "pass": true
+    },
+    {
+      "case": "extra_features_no_credentials_passes_without_feature",
+      "detail": "no sfCredentialIDs: checkExtraFeatures true even with featureCredentials off",
+      "pass": true
+    },
+    {
+      "case": "extra_features_credentials_without_feature_disabled",
+      "detail": "sfCredentialIDs present, featureCredentials off: checkExtraFeatures false -> temDISABLED",
+      "pass": true
+    },
+    {
+      "case": "extra_features_credentials_with_feature_passes",
+      "detail": "sfCredentialIDs present, featureCredentials on: checkExtraFeatures true",
+      "pass": true
+    },
+    {
+      "case": "flags_zero_and_universal_pass_fix1543",
+      "detail": "fix1543 on: flags 0, each universal bit, and both together pass the tfUniversalMask check",
+      "pass": true
+    },
+    {
+      "case": "flags_nonuniversal_invalid_fix1543",
+      "detail": "fix1543 on: flags 0x00000001, 0x20000000, 0xFFFFFFFF -> temINVALID_FLAG",
+      "pass": true
+    },
+    {
+      "case": "flags_any_pass_mask_without_fix1543",
+      "detail": "fix1543 off: mask is 0 (allow any flags), so 0xFFFFFFFF passes the mask check",
+      "pass": true
+    },
+    {
+      "case": "flags_inner_batch_without_batch_feature_invalid",
+      "detail": "tfInnerBatchTxn with featureBatch off -> temINVALID_FLAG, with or without fix1543",
+      "pass": true
+    },
+    {
+      "case": "preflight_paired_presence_passes",
+      "detail": "both absent or both present: tesSUCCESS (fulfillment validity is not checked here)",
+      "pass": true
+    },
+    {
+      "case": "preflight_condition_only_malformed",
+      "detail": "condition without fulfillment -> temMALFORMED",
+      "pass": true
+    },
+    {
+      "case": "preflight_fulfillment_only_malformed",
+      "detail": "fulfillment without condition -> temMALFORMED",
+      "pass": true
+    },
+    {
+      "case": "sig_validated_condition_outcome_cached_not_returned",
+      "detail": "valid fulfillment caches SF_CF_VALID and invalid caches SF_CF_INVALID; the result is tesSUCCESS either way at this stage",
+      "pass": true
+    },
+    {
+      "case": "sig_validated_cached_flag_not_rechecked",
+      "detail": "a cached flag is kept without rechecking, in both directions; no pair means no cache write",
+      "pass": true
+    },
+    {
+      "case": "sig_validated_credential_fields_malformed",
+      "detail": "empty, duplicate, or 9-entry sfCredentialIDs -> temMALFORMED; absent or 8 distinct entries pass",
+      "pass": true
+    },
+    {
+      "case": "fee_no_fulfillment_base_plus_signers",
+      "detail": "no fulfillment: base fee plus one base per signer (base 10: 10 alone, 30 with two signers)",
+      "pass": true
+    },
+    {
+      "case": "fee_fulfillment_size_surcharge_boundaries",
+      "detail": "fulfillment sizes 0/15/16/32 add 32/32/33/34 base units (base 10: totals 330/330/340/350)",
+      "pass": true
+    },
+    {
+      "case": "preclaim_credentials_skipped_feature_off",
+      "detail": "featureCredentials off: credential validity is not checked in preclaim alone",
+      "pass": true
+    },
+    {
+      "case": "preclaim_bad_credential_tec_bad_credentials",
+      "detail": "missing, wrong-subject, or unaccepted credential -> tecBAD_CREDENTIALS; all-ok and absent pass",
+      "pass": true
+    },
+    {
+      "case": "preclaim_token_escrow_off_missing_escrow_passes",
+      "detail": "featureTokenEscrow off: a missing escrow is not read in preclaim, tesSUCCESS",
+      "pass": true
+    },
+    {
+      "case": "preclaim_token_escrow_on_missing_tec_no_target",
+      "detail": "featureTokenEscrow on, escrow absent -> tecNO_TARGET",
+      "pass": true
+    },
+    {
+      "case": "preclaim_xrp_amount_skips_token_helper",
+      "detail": "featureTokenEscrow on, XRP amount: no Issue/MPTIssue helper runs, tesSUCCESS",
+      "pass": true
+    },
+    {
+      "case": "preclaim_issue_issuer_is_dest_short_circuits",
+      "detail": "Issue helper: issuer == destination returns tesSUCCESS before auth and freeze checks",
+      "pass": true
+    },
+    {
+      "case": "preclaim_issue_require_auth_passthrough",
+      "detail": "Issue helper: requireAuth failure propagates before the deep-freeze check",
+      "pass": true
+    },
+    {
+      "case": "preclaim_issue_deep_frozen_tec_frozen",
+      "detail": "Issue helper: deep-frozen destination -> tecFROZEN",
+      "pass": true
+    },
+    {
+      "case": "preclaim_mpt_missing_issuance_tec_object_not_found",
+      "detail": "MPTIssue helper: missing issuance -> tecOBJECT_NOT_FOUND, before auth and freeze checks",
+      "pass": true
+    },
+    {
+      "case": "preclaim_mpt_auth_then_locked",
+      "detail": "MPTIssue helper: requireAuth failure propagates; otherwise frozen destination -> tecLOCKED; issuer == destination short-circuits",
+      "pass": true
+    },
+    {
+      "case": "apply_missing_escrow_token_feature_split",
+      "detail": "escrow absent: tecINTERNAL with featureTokenEscrow on, tecNO_TARGET with it off",
+      "pass": true
+    },
+    {
+      "case": "apply_finish_after_boundary_fix1571",
+      "detail": "fix1571: now == sfFinishAfter is too soon (tecNO_PERMISSION); now one past it proceeds",
+      "pass": true
+    },
+    {
+      "case": "apply_cancel_after_boundary_fix1571",
+      "detail": "fix1571: now == sfCancelAfter still proceeds; now one past it is too late (tecNO_PERMISSION)",
+      "pass": true
+    },
+    {
+      "case": "apply_legacy_time_branch_without_fix1571",
+      "detail": "no fix1571 (legacy replay): now <= sfCancelAfter is rejected and now past it proceeds, the inverted comparison the fix corrects",
+      "pass": true
+    },
+    {
+      "case": "apply_cached_invalid_condition_error",
+      "detail": "cached SF_CF_INVALID -> tecCRYPTOCONDITION_ERROR before any other apply check",
+      "pass": true
+    },
+    {
+      "case": "apply_recheck_condition_outcome",
+      "detail": "doApply alone with no cached flag: absent fulfillment -> tecINTERNAL; invalid fulfillment -> tecCRYPTOCONDITION_ERROR; valid one proceeds",
+      "pass": true
+    },
+    {
+      "case": "apply_condition_not_in_entry_rejected",
+      "detail": "entry has no condition but the transaction presents one -> tecCRYPTOCONDITION_ERROR",
+      "pass": true
+    },
+    {
+      "case": "apply_condition_mismatch_or_absent_rejected",
+      "detail": "entry condition present: a different or absent transaction condition -> tecCRYPTOCONDITION_ERROR; the identical condition proceeds",
+      "pass": true
+    },
+    {
+      "case": "apply_no_destination_tec_no_dst",
+      "detail": "destination account absent -> tecNO_DST; escrow payments cannot fund accounts",
+      "pass": true
+    },
+    {
+      "case": "apply_deposit_preauth_gate",
+      "detail": "featureDepositAuth on: verifyDepositPreauth failure propagates; with the feature off it is not consulted",
+      "pass": true
+    },
+    {
+      "case": "apply_owner_dir_failure_tef_bad_ledger",
+      "detail": "owner directory removal fails first -> tefBAD_LEDGER, no effects recorded",
+      "pass": true
+    },
+    {
+      "case": "apply_dest_dir_failure_after_owner_removed",
+      "detail": "destination directory removal fails after the owner removal -> tefBAD_LEDGER with the owner effect kept; no sfDestinationNode skips the step",
+      "pass": true
+    },
+    {
+      "case": "apply_xrp_success_effects_order",
+      "detail": "XRP success: owner dir, dest dir, balance credit, dest update, owner count -1, erase, in that order",
+      "pass": true
+    },
+    {
+      "case": "apply_token_amount_without_feature_tem_disabled",
+      "detail": "non-XRP amount with featureTokenEscrow off -> temDISABLED, after directory removals are recorded",
+      "pass": true
+    },
+    {
+      "case": "apply_issue_sender_issuer_tec_internal",
+      "detail": "Issue unlock: sender is the issuer -> tecINTERNAL",
+      "pass": true
+    },
+    {
+      "case": "apply_issue_receiver_issuer_no_credit",
+      "detail": "Issue unlock: receiver is the issuer -> tesSUCCESS with no credit effect; escrow still erased",
+      "pass": true
+    },
+    {
+      "case": "apply_issue_line_creation_branches",
+      "detail": "no trust line: create-asset with insufficient reserve -> tecNO_LINE_INSUF_RESERVE; not create-asset -> tecNO_LINE; create-asset with reserve creates the line then credits",
+      "pass": true
+    },
+    {
+      "case": "apply_issue_limit_and_transfer_fee",
+      "detail": "not create-asset and over the line limit -> tecLIMIT_EXCEEDED; non-parity locked rate deducts the transfer fee from the amount before crediting",
+      "pass": true
+    },
+    {
+      "case": "apply_mpt_token_creation_branches",
+      "detail": "no MPToken: create-asset with insufficient reserve -> tecINSUFFICIENT_RESERVE; not create-asset -> tecNO_PERMISSION; create-asset creates the token and raises the destination owner count",
+      "pass": true
+    },
+    {
+      "case": "apply_mpt_unlock_amount_arg_fix_token_escrow_v1",
+      "detail": "fixTokenEscrowV1 selects the full amount as the unlock amount argument; without it the final (fee-deducted) amount is passed",
+      "pass": true
+    },
+    {
+      "case": "apply_issuer_dir_failure_after_unlock",
+      "detail": "issuer directory removal fails after a successful token unlock -> tefBAD_LEDGER with unlock effects kept and no erase",
+      "pass": true
+    },
+    {
+      "case": "apply_source_owner_absent_count_noop_still_erases",
+      "detail": "source account entry absent at adjust time: count adjustment is a no-op, erase still happens, tesSUCCESS",
+      "pass": true
+    },
+    {
+      "case": "flow_format_rejected_precedes_gates_and_flags",
+      "detail": "missing sfOwner plus credentials without the feature plus invalid flag: format_rejected, nothing else reached",
+      "pass": true
+    },
+    {
+      "case": "flow_extra_features_precedes_flags_and_preflight",
+      "detail": "credentials without featureCredentials masks an invalid flag and an unpaired condition: temDISABLED",
+      "pass": true
+    },
+    {
+      "case": "flow_invalid_flag_precedes_own_preflight",
+      "detail": "invalid flag plus unpaired condition -> temINVALID_FLAG, own preflight not reached",
+      "pass": true
+    },
+    {
+      "case": "flow_own_preflight_precedes_sig_validated_fields",
+      "detail": "unpaired condition plus malformed credential fields -> temMALFORMED from own preflight either way, and paired fields with malformed credentials fail in preflightSigValidated",
+      "pass": true
+    },
+    {
+      "case": "flow_generic_preclaim_failure_passthrough",
+      "detail": "a generic preclaim failure propagates before the transactor's preclaim and doApply",
+      "pass": true
+    },
+    {
+      "case": "flow_preclaim_no_target_blocks_apply",
+      "detail": "featureTokenEscrow on and escrow absent: preclaim tecNO_TARGET masks the doApply tecINTERNAL",
+      "pass": true
+    },
+    {
+      "case": "flow_full_success_xrp_and_condition_escrow",
+      "detail": "fully valid XRP escrow, and a condition escrow finished with the identical condition and a valid fulfillment cached in preflightSigValidated: tesSUCCESS, erase last",
+      "pass": true
+    },
+    {
+      "case": "never_creates_destination_account",
+      "detail": "no modelled effect creates the destination account; an absent destination is tecNO_DST instead",
+      "pass": true
+    }
+  ],
+  "digest": "0ad1b28c6891c72ab1a80bf37b693dd5cc1301e12b848543b337e7a90cf939a2",
+  "overall_pass": true,
+  "passed": 59,
+  "pin": "0085a1ff885d6a446369cf73a4430f75af22be55",
+  "total": 59
+}
